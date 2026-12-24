@@ -1,0 +1,10 @@
+# local build outputs (screenshots used to verify designs)
+artifact/renders/
+
+# python
+__pycache__/
+*.pyc
+
+# os
+Thumbs.db
+.DS_Store

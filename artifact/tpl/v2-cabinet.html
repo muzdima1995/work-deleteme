@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Єдине вікно для міжнародної торгівлі — Державна митна служба України</title>
+<style>
+/*__BOOTSTRAP_CSS__*/
+</style>
+<style>
+/* ============ Custom theme (injected) ============ */
+:root{
+  --navy-950:#0A0F19;
+  --navy-900:#0E1B2E;
+  --navy-ink:#1C3357;
+  --navy-mid:#2A4468;
+  --gold:#C9A227;
+  --gold-soft:#D9B84A;
+  --gold-dim:#A8871F;
+  --text:#3A465A;
+  --muted:#6E7889;
+  --line:#E2E7EE;
+  --bg-soft:#F4F6F8;
+}
+body{ font-family: Arial, 'Helvetica Neue', 'Segoe UI', sans-serif; color:var(--text); background:#fff; -webkit-font-smoothing:antialiased; }
+.font-serif{ font-family: Georgia, 'Times New Roman', serif; }
+a{ text-decoration:none; }
+
+/* ---------- top bar ---------- */
+.topbar{ background:var(--navy-950); color:#93A0B3; font-size:11.5px; padding:8px 0; }
+.topbar a{ color:#C4CCD8; }
+.topbar a:hover{ color:#fff; }
+.topbar .lock{ color:var(--gold); display:inline-flex; align-items:center; margin-right:9px; }
+.topbar .lock svg{ width:13px; height:13px; }
+.topbar .sep{ color:var(--gold); margin:0 14px; }
+
+/* ---------- header ---------- */
+.cab-header{ background:var(--navy-900); border-bottom:3px solid var(--gold); }
+.brand-badge{ width:46px; height:46px; border:1px solid rgba(201,162,39,.6); border-radius:6px; background:rgba(201,162,39,.07); display:flex; align-items:center; justify-content:center; }
+.brand-badge svg{ width:32px; height:32px; }
+.brand-title{ color:#fff; font-family: Georgia, 'Times New Roman', serif; font-size:19px; font-weight:700; line-height:1.2; }
+.brand-sub{ color:var(--gold); font-size:11px; letter-spacing:.05em; margin-top:2px; }
+.main-nav .nav-link{ color:#E9EDF4; font-size:13px; font-weight:700; letter-spacing:.05em; padding:0 14px; }
+.main-nav .nav-link:hover{ color:#fff; }
+.lang-btn{ background:none; border:0; color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; padding:6px 4px; display:inline-flex; align-items:center; gap:6px; }
+.lang-btn svg{ width:12px; height:12px; }
+.dropdown-menu{ border:1px solid var(--line); border-radius:4px; font-size:13px; }
+.dropdown-item{ padding:7px 16px; color:var(--navy-ink); }
+.dropdown-item:hover{ background:var(--bg-soft); }
+.dropdown-item.active{ color:var(--gold-dim); font-weight:700; }
+
+/* ---------- hero ---------- */
+.cab-hero{
+  background:var(--bg-soft);
+  background-image:linear-gradient(rgba(28,51,87,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(28,51,87,.05) 1px, transparent 1px);
+  background-size:52px 52px;
+  padding:64px 0 72px;
+}
+.cab-hero h1{ font-family: Georgia, 'Times New Roman', serif; color:var(--navy-ink); font-size:41px; line-height:1.22; font-weight:700; margin:0 0 18px; }
+.cab-hero .lead{ color:var(--muted); font-size:15.5px; line-height:1.7; max-width:560px; margin-bottom:44px; }
+.sec-title{ display:block; width:100%; font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--navy-ink); border-bottom:1px solid #D8C27A; padding-bottom:11px; margin-bottom:22px; }
+
+.qcard{ background:#fff; border:1px solid var(--line); border-top:3px solid var(--navy-ink); box-shadow:0 1px 3px rgba(16,32,58,.06); padding:21px 20px 19px; height:100%; display:flex; flex-direction:column; }
+.qc-icon{ color:var(--navy-mid); margin-bottom:16px; }
+.qc-icon svg{ width:34px; height:34px; }
+.qc-title{ font-size:13px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--navy-ink); margin-bottom:8px; }
+.qc-desc{ font-size:12.5px; color:var(--muted); line-height:1.65; flex:1 1 auto; margin-bottom:16px; }
+.qc-link{ display:inline-flex; align-items:center; gap:7px; color:var(--gold); font-size:11.5px; font-weight:700; letter-spacing:.12em; }
+.qc-link svg{ width:14px; height:14px; }
+.qc-link:hover{ color:var(--gold-dim); }
+
+/* ---------- auth panel ---------- */
+.auth-card{ background:#fff; border:1px solid var(--line); border-top:4px solid var(--navy-ink); box-shadow:0 16px 34px rgba(16,32,58,.09); padding:28px 26px 22px; }
+.auth-title{ font-family: Georgia, 'Times New Roman', serif; font-size:21px; font-weight:700; color:var(--navy-ink); }
+.auth-badge{ color:var(--gold); }
+.auth-badge svg{ width:30px; height:30px; }
+.auth-sub{ font-size:13px; color:var(--muted); line-height:1.6; margin:10px 0 22px; }
+.btn-kep{ width:100%; display:flex; align-items:center; justify-content:center; gap:10px; background:var(--navy-ink); color:#fff; border:0; font-size:13px; font-weight:700; letter-spacing:.09em; padding:15px 10px; transition:background .2s; }
+.btn-kep svg{ width:17px; height:17px; color:var(--gold-soft); }
+.btn-kep:hover{ background:var(--navy-mid); }
+.btn-alt{ width:100%; display:flex; align-items:center; justify-content:center; gap:8px; background:#fff; border:1px solid #D9DFE8; color:var(--navy-ink); font-size:12.5px; font-weight:700; padding:11px 8px; transition:border-color .2s, background .2s; }
+.btn-alt svg{ width:16px; height:16px; color:var(--navy-mid); }
+.btn-alt:hover{ border-color:var(--navy-ink); background:var(--bg-soft); }
+.auth-links .auth-link{ display:block; color:var(--navy-ink); font-size:13px; font-weight:700; padding:5px 0; }
+.auth-links .auth-link:hover{ color:var(--gold-dim); }
+.auth-support{ border-top:1px solid var(--line); margin-top:18px; padding-top:16px; font-size:12px; color:var(--muted); line-height:1.6; }
+.auth-support .ph{ color:var(--navy-ink); font-weight:700; }
+.auth-support svg{ width:13px; height:13px; vertical-align:-2px; color:var(--navy-mid); }
+
+/* ---------- status bar ---------- */
+.statusbar{ background:#EDEFF3; border-top:1px solid #E0E4EA; color:#5A6575; font-size:12px; padding:10px 0; }
+.statusbar .val{ color:var(--navy-ink); font-weight:700; }
+.statusbar .sep{ color:var(--gold); margin:0 13px; }
+.statusbar svg{ width:13px; height:13px; vertical-align:-2px; color:var(--gold-dim); }
+
+@media (max-width: 991.98px){
+  .cab-hero{ padding:44px 0 52px; }
+  .cab-hero h1{ font-size:32px; }
+}
+@media (max-width: 575.98px){
+  .cab-hero h1{ font-size:27px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="container d-flex align-items-center flex-wrap px-lg-4">
+    <div>
+      <span class="lock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>
+      </span>
+      Офіційний державний портал Державної митної служби України&nbsp;·&nbsp;cabinet.customs.gov.ua
+    </div>
+    <div class="ml-auto d-none d-md-flex align-items-center">
+      <a href="#">Державні послуги онлайн</a>
+      <span class="sep">|</span>
+      <a href="#">Офіційне джерело</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="cab-header">
+  <div class="container px-lg-4">
+    <div class="d-flex align-items-center" style="min-height:78px;">
+      <div class="d-flex align-items-center">
+        <div class="brand-badge mr-3">
+          <svg viewBox="0 0 44 44" fill="none" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 38 V10"/>
+            <path d="M13 32 V15"/>
+            <path d="M31 32 V15"/>
+            <path d="M10 15h6M28 15h6"/>
+            <path d="M15 38h14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Державна митна служба України</div>
+          <div class="brand-sub">Єдине вікно для міжнародної торгівлі</div>
+        </div>
+      </div>
+      <nav class="main-nav ms-auto d-none d-lg-flex align-items-center">
+        <ul class="nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#">СЕРВІСИ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">ДОВІДНИКИ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">ДОКУМЕНТИ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">ДОПОМОГА</a></li>
+        </ul>
+        <div class="dropdown ml-3">
+          <button class="lang-btn" data-toggle="dropdown" aria-haspopup="true">
+            UK
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu dropdown-menu-right">
+            <a class="dropdown-item active" href="#">Українська</a>
+            <a class="dropdown-item" href="#">Русська</a>
+            <a class="dropdown-item" href="#">English</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="cab-hero">
+  <div class="container px-lg-4">
+    <div class="row align-items-start">
+      <div class="col-lg-8">
+        <h1>Єдине вікно<br>для міжнародної торгівлі</h1>
+        <p class="lead">Офіційний електронний кабінет для митного оформлення, перевірки документів та розрахунку платежів.</p>
+
+        <h2 class="sec-title">Швидкі сервіси без авторизації</h2>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <div class="qcard">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.5" y="2.5" width="12" height="15" rx="1.5"/>
+                  <path d="M6.5 7h6M6.5 10.5h6M6.5 14h3.5"/>
+                  <circle cx="16" cy="14.5" r="3.6"/>
+                  <path d="M18.7 17.2L21.5 20"/>
+                </svg>
+              </div>
+              <div class="qc-title">Перевірка декларацій</div>
+              <div class="qc-desc">Перевірка статусу та дієздатності митних декларацій онлайн</div>
+              <a class="qc-link" href="#">ПЕРЕВІРИТИ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="qcard">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="2.5" width="15" height="19" rx="1.6"/>
+                  <path d="M8 6.5h8"/>
+                  <path d="M8 11h1.5M11.2 11h1.5M14.4 11h1.5M8 14.5h1.5M11.2 14.5h1.5M14.4 14.5h1.5"/>
+                </svg>
+              </div>
+              <div class="qc-title">Калькулятор платежів</div>
+              <div class="qc-desc">Поетапний розрахунок митної вартості та митних зборів</div>
+              <a class="qc-link" href="#">РОЗРАХУВАТИ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="qcard">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6.2c-1.6-1.3-4.2-2-8-2v12.6c3.8 0 6.4.7 8 2 1.6-1.3 4.2-2 8-2V4.2c-3.8 0-6.4.7-8 2z"/>
+                  <path d="M12 6.2v12.6"/>
+                </svg>
+              </div>
+              <div class="qc-title">Довідник УКТ ЗЕД</div>
+              <div class="qc-desc">Пошук коду товарів, ставок мита та нетарифних обмежень</div>
+              <a class="qc-link" href="#">ПОШУК КОДУ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="qcard">
+              <div class="qc-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 20.5h18"/>
+                  <path d="M7 20.5V7.5"/>
+                  <path d="M7 9.5l10.5-3"/>
+                  <path d="M15.5 5.2v3.4"/>
+                </svg>
+              </div>
+              <div class="qc-title">Статус кордонів</div>
+              <div class="qc-desc">Моніторинг черг та часу проїзду на пунктах пропуску</div>
+              <a class="qc-link" href="#">ПЕРЕГЛЯНУТИ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="auth-card">
+          <div class="d-flex align-items-center">
+            <div class="auth-title">Вхід до кабінету</div>
+            <div class="auth-badge ml-auto">
+              <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 38 V10"/>
+                <path d="M13 32 V15"/>
+                <path d="M31 32 V15"/>
+                <path d="M10 15h6M28 15h6"/>
+                <path d="M15 38h14"/>
+              </svg>
+            </div>
+          </div>
+          <div class="auth-sub">Оберіть спосіб авторизації для доступу до сервісів</div>
+
+          <button class="btn-kep" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17c2.5 0 3-4 5-4s2.5 3 4 3 2-2.2 4-2.2"/>
+              <path d="M3 20.5h18"/>
+            </svg>
+            УВІЙТИ ЗА КЕП / ЕЦП
+          </button>
+
+          <div class="row mt-2 mb-3">
+            <div class="col-6 pr-1">
+              <button class="btn-alt" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.3l2.5 2.5 4.7-4.9"/></svg>
+                Дія.Підпис
+              </button>
+            </div>
+            <div class="col-6 pl-1">
+              <button class="btn-alt" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 9.5L12 4l8.5 5.5"/>
+                  <path d="M5.5 10V19M9.8 10V19M14.2 10V19M18.5 10V19"/>
+                  <path d="M3 20h18"/>
+                </svg>
+                BankID НБУ
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-links">
+            <a class="auth-link" href="#">Реєстрація нового користувача</a>
+            <a class="auth-link" href="#">Інструкція з підключення</a>
+          </div>
+
+          <div class="auth-support">
+            <div class="d-flex align-items-center" style="gap:7px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 005.5 5.5l2-2.5L20 15v4a1.5 1.5 0 01-1.6 1.5C10.8 19.6 4.4 13.2 3.5 5.6A1.5 1.5 0 015 4z"/></svg>
+              <span>Технічна підтримка: <span class="ph">0 800 500 500</span></span>
+            </div>
+            <div class="d-flex align-items-center" style="gap:7px; margin-top:6px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>
+              <span>support@customs.gov.ua</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATUS BAR ================= -->
+<div class="statusbar">
+  <div class="container d-flex align-items-center flex-wrap justify-content-center px-lg-4">
+    <span>Оброблено декларацій за сьогодні: <span class="val">14 280</span></span>
+    <span class="sep d-none d-sm-inline">|</span>
+    <span class="d-none d-sm-inline">Система працює в штатному режимі: <span class="val">100%</span></span>
+    <span class="sep d-none d-md-inline">|</span>
+    <span class="d-none d-md-inline d-flex align-items-center" style="gap:6px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg>
+      Захищене з'єднання SSL/TLS
+    </span>
+  </div>
+</div>
+
+<script>
+/*__BOOTSTRAP_JS__*/
+</script>
+</body>
+</html>
