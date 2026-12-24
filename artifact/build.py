@@ -1,22 +1,18 @@
-# Builds result/*.html from artifact/tpl/*.html, injecting Bootstrap 4 CSS/JS inline.
+# Builds result/*.html from artifact/tpl/*.html.
+# Templates reference local assets (no CDN, no inline bootstrap):
+#   assets/bootstrap/bootstrap.min.css
+#   assets/bootstrap/bootstrap.bundle.min.js
+#   assets/material-symbols.css  ->  assets/fonts/material-symbols-outlined.woff2
+# This script copies those local assets next to the output html.
 # v3 (winter) is derived from v1 by swapping bg1 -> bg2.
-import pathlib, shutil, sys
+import pathlib, shutil
 
 BASE = pathlib.Path(__file__).resolve().parent
 TPL = BASE / "tpl"
 OUT = BASE.parent / "result"
-BS_CSS = (BASE / "bootstrap" / "bootstrap.min.css").read_text(encoding="utf-8")
-BS_JS = (BASE / "bootstrap" / "bootstrap.bundle.min.js").read_text(encoding="utf-8")
-
-# safety: ensure no tag-terminating sequences break the html
-assert "</style" not in BS_CSS.lower()
-if "</script" in BS_JS.lower():
-    BS_JS = BS_JS.replace("</script", "<\\/script")
 
 def build(src: pathlib.Path, dst: pathlib.Path, extra_repl=()):
     html = src.read_text(encoding="utf-8")
-    html = html.replace("/*__BOOTSTRAP_CSS__*/", BS_CSS)
-    html = html.replace("/*__BOOTSTRAP_JS__*/", BS_JS)
     for old, new in extra_repl:
         html = html.replace(old, new)
     dst.write_text(html, encoding="utf-8")
@@ -32,6 +28,18 @@ for name in names:
                ("<title>Державна митна служба України — Ефективна митниця",
                 "<title>Державна митна служба України — Зима в митниці")))
     build(TPL / name, OUT / name)
+
+# keep result folder self-contained: copy local assets next to the html
+assets = OUT / "assets"
+bs = assets / "bootstrap"
+bs.mkdir(parents=True, exist_ok=True)
+for f in ("bootstrap.min.css", "bootstrap.bundle.min.js"):
+    shutil.copy2(BASE / "bootstrap" / f, bs / f)
+ms = BASE / "material-symbols"
+shutil.copy2(ms / "material-symbols.css", assets / "material-symbols.css")
+fonts = assets / "fonts"
+fonts.mkdir(exist_ok=True)
+shutil.copy2(ms / "material-symbols-outlined.woff2", fonts / "material-symbols-outlined.woff2")
 
 # keep result folder self-contained: copy needed backgrounds next to the html
 shutil.copy2(BASE.parent / "bg1.jpeg", OUT / "bg1.jpeg")

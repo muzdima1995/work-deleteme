@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Державна митна служба України — Ефективна митниця для безпечної та сильної України</title>
-<style>
-/*__BOOTSTRAP_CSS__*/
-</style>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/material-symbols.css">
 <style>
 /* ============ Custom theme (injected) ============ */
 :root{
@@ -30,19 +29,19 @@ a{ text-decoration:none; }
 /* ---------- header ---------- */
 .site-header{ background:var(--navy-950); border-bottom:1px solid rgba(255,255,255,.04); }
 .brand-badge{ width:46px; height:46px; border:1px solid rgba(201,162,39,.6); border-radius:6px; background:rgba(201,162,39,.07); display:flex; align-items:center; justify-content:center; }
-.brand-badge svg{ width:32px; height:32px; }
+.brand-badge .material-symbols-outlined{ font-size:32px; color:var(--gold); }
 .brand-title{ color:#fff; font-family: Georgia, 'Times New Roman', serif; font-size:19px; font-weight:700; line-height:1.2; }
 .brand-sub{ color:var(--gold); font-size:10.5px; letter-spacing:.09em; margin-top:2px; }
 .main-nav .nav-link{ color:#E9EDF4; font-size:13px; font-weight:700; letter-spacing:.05em; padding:0 14px; }
 .main-nav .nav-link:hover{ color:#fff; }
 .lang-btn{ background:none; border:0; color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; padding:6px 4px; display:inline-flex; align-items:center; gap:6px; }
-.lang-btn svg{ width:12px; height:12px; }
+.lang-btn .material-symbols-outlined{ font-size:12px; }
 .dropdown-menu{ border:1px solid var(--line); border-radius:4px; font-size:13px; }
 .dropdown-item{ padding:7px 16px; color:var(--navy-ink); }
 .dropdown-item:hover{ background:var(--bg-soft); }
 .dropdown-item.active{ color:var(--gold-dim); font-weight:700; }
 .icon-btn{ background:none; border:0; color:var(--gold); padding:6px; display:inline-flex; }
-.icon-btn svg{ width:19px; height:19px; }
+.icon-btn .material-symbols-outlined{ font-size:19px; }
 .icon-btn:hover{ color:#fff; }
 
 /* ---------- hero ---------- */
@@ -53,20 +52,19 @@ a{ text-decoration:none; }
 .hero h1{ color:#fff; font-family: Georgia, 'Times New Roman', serif; font-size:46px; line-height:1.2; font-weight:700; margin:0 0 24px; }
 .hero .lead{ color:#B9C3D4; font-size:15.5px; line-height:1.7; max-width:530px; margin-bottom:36px; }
 .btn-gold{ display:inline-flex; align-items:center; gap:10px; border:1px solid var(--gold); color:var(--gold-soft); background:rgba(10,20,34,.35); padding:14px 28px; font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; transition:background .2s,color .2s; }
-.btn-gold svg{ width:15px; height:15px; }
+.btn-gold .material-symbols-outlined{ font-size:15px; }
 .btn-gold:hover{ background:var(--gold); color:#0A1422; }
-.btn-gold:hover svg{ color:#0A1422; }
 
 /* ---------- services section ---------- */
 .services{ padding:66px 0 74px; }
 .sec-title{ display:block; width:100%; font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--navy-ink); border-bottom:1px solid #D8C27A; padding-bottom:11px; margin-bottom:26px; }
 .service-card{ background:#fff; border:1px solid var(--line); border-top:3px solid var(--navy-ink); padding:24px 20px 20px; height:100%; display:flex; flex-direction:column; }
 .sc-icon{ color:var(--navy-mid); margin-bottom:20px; }
-.sc-icon svg{ width:36px; height:36px; }
+.sc-icon .material-symbols-outlined{ font-size:36px; }
 .sc-title{ font-size:13px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--navy-ink); line-height:1.45; margin-bottom:9px; }
 .sc-desc{ font-size:12.5px; color:var(--muted); line-height:1.65; flex:1 1 auto; margin-bottom:18px; }
 .sc-link{ display:inline-flex; align-items:center; gap:7px; color:var(--gold); font-size:11.5px; font-weight:700; letter-spacing:.12em; }
-.sc-link svg{ width:14px; height:14px; }
+.sc-link .material-symbols-outlined{ font-size:14px; }
 .sc-link:hover{ color:var(--gold-dim); }
 
 /* ---------- stats ---------- */
@@ -100,13 +98,7 @@ a{ text-decoration:none; }
     <div class="d-flex align-items-center" style="min-height:78px;">
       <div class="d-flex align-items-center">
         <div class="brand-badge mr-3">
-          <svg viewBox="0 0 44 44" fill="none" stroke="#C9A227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 38 V10"/>
-            <path d="M13 32 V15"/>
-            <path d="M31 32 V15"/>
-            <path d="M10 15h6M28 15h6"/>
-            <path d="M15 38h14"/>
-          </svg>
+          <i class="material-symbols-outlined" aria-hidden="true">account_balance</i>
         </div>
         <div>
           <div class="brand-title">Державна митна служба України</div>
@@ -125,7 +117,7 @@ a{ text-decoration:none; }
         <div class="dropdown ml-3">
           <button class="lang-btn" data-toggle="dropdown" aria-haspopup="true">
             UK
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        <i class="material-symbols-outlined" aria-hidden="true">expand_more</i>
           </button>
           <div class="dropdown-menu dropdown-menu-right">
             <a class="dropdown-item active" href="#">Українська</a>
@@ -134,7 +126,7 @@ a{ text-decoration:none; }
           </div>
         </div>
         <button class="icon-btn ml-3" aria-label="Пошук">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20.5 20.5"/></svg>
+                    <i class="material-symbols-outlined" aria-hidden="true">search</i>
         </button>
       </nav>
     </div>
@@ -150,7 +142,7 @@ a{ text-decoration:none; }
         <p class="lead">Сприяємо міжнародній торгівлі. Захищаємо економіку.<br class="d-none d-md-block">Служимо державі та громадянам.</p>
         <a class="btn-gold" href="#">
           ДІЗНАТИСЯ БІЛЬШЕ
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg>
+          <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i>
         </a>
       </div>
     </div>
@@ -167,58 +159,41 @@ a{ text-decoration:none; }
           <div class="col-sm-6 col-xl-3 mb-3">
             <div class="service-card">
               <div class="sc-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4.5" y="2.5" width="11.5" height="15.5" rx="1.5"/>
-                  <path d="M7.5 7h5.5M7.5 10.5h5.5M7.5 14h3"/>
-                  <circle cx="17" cy="16.5" r="3.6"/>
-                  <path d="M15.4 16.7l1.2 1.2 2-2.2"/>
-                </svg>
+                <i class="material-symbols-outlined" aria-hidden="true">fact_check</i>
               </div>
               <div class="sc-title">Електронне декларування</div>
               <div class="sc-desc">Подання митних декларацій та супровідних документів онлайн</div>
-              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3 mb-3">
             <div class="service-card">
               <div class="sc-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
-                  <path d="M4 7.5l8 4.5 8-4.5"/>
-                  <path d="M12 12v9"/>
-                </svg>
+                <i class="material-symbols-outlined" aria-hidden="true">inventory_2</i>
               </div>
               <div class="sc-title">Відстеження вантажів</div>
               <div class="sc-desc">Статус та контроль руху товарів у режимі реального часу</div>
-              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3 mb-3">
             <div class="service-card">
               <div class="sc-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="2.5" width="16" height="19" rx="1.5"/>
-                  <path d="M7.5 7h9"/>
-                  <path d="M8.5 17v-3.5M12 17v-6M15.5 17v-4.5"/>
-                </svg>
+                <i class="material-symbols-outlined" aria-hidden="true">assessment</i>
               </div>
               <div class="sc-title">Тарифна інформація</div>
               <div class="sc-desc">Класифікація товарів, ставки митних платежів та пільги</div>
-              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3 mb-3">
             <div class="service-card">
               <div class="sc-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2.5l7.5 3v5.2c0 4.8-3.4 7.9-7.5 10-4.1-2.1-7.5-5.2-7.5-10V5.5l7.5-3z"/>
-                  <circle cx="12" cy="10.8" r="3.4"/>
-                  <path d="M13.7 9.9a2.3 2.3 0 10-2.1 2.5"/>
-                </svg>
+                <i class="material-symbols-outlined" aria-hidden="true">verified_user</i>
               </div>
               <div class="sc-title">Захист інтелектуальної власності</div>
               <div class="sc-desc">Запобігання вивезенню товарів, що порушують права інтелектуальної власності</div>
-              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+              <a class="sc-link" href="#">ДЕТАЛЬНІШЕ <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>
             </div>
           </div>
         </div>
@@ -254,8 +229,6 @@ a{ text-decoration:none; }
   </div>
 </footer>
 
-<script>
-/*__BOOTSTRAP_JS__*/
-</script>
+<script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 </html>

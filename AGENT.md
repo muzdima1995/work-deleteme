@@ -8,10 +8,19 @@ Build static design pages for the **Державна митна служба У�
 Service of Ukraine) website, matching the reference screenshots `a1`–`a4` in the repo
 root. Requirements:
 
-- HTML only — each page is a **single self-contained file**.
-- **Bootstrap 4** is the only framework; `bootstrap.bundle.min.js` is the only JS
-  (allowed explicitly). No other libraries, no CDN links, no web fonts, no external
-  requests — the only binary assets are the local building photos `bg1.jpeg` / `bg2.jpeg`.
+- HTML only — each page is a small HTML file that only **links local files**:
+  no CDN, no external requests, no inline framework code. The only binaries are
+  the local building photos `bg1.jpeg` / `bg2.jpeg`.
+- **Bootstrap 4** is the only framework; it is kept as **local files** and included
+  via `<link>`/`<script src>` (`assets/bootstrap/bootstrap.min.css`,
+  `assets/bootstrap/bootstrap.bundle.min.js`). No other libraries, no web fonts
+  (except the Material Symbols icon font, also local).
+- **Icons are Material Symbols Outlined**, not inline SVG: a local copy of the
+  variable woff2 + a small base CSS live in `result/assets/` (`material-symbols.css`
+  → `fonts/material-symbols-outlined.woff2`). Usage: `<i class="material-symbols-outlined">name</i>`
+  (ligature names). Note: not every legacy Material Icon name exists in the current
+  font build (e.g. `highway` is missing — `road` is used instead); a browser render
+  is the reliable way to verify a ligature.
 - Custom theme CSS is **injected into the HTML** (`<style>` blocks), not external stylesheets.
 - Different layout versions are welcome (they map to the different screenshots).
 - Results go to `result/`. Scratch/build files go to `artifact/`.
@@ -34,8 +43,12 @@ Reference screenshots (repo root):
 
 - [x] Local git repo initialized (2 commits: tooling, then the result pages).
 - [x] Bootstrap 4.6.2 (`bootstrap.min.css`, `bootstrap.bundle.min.js`) downloaded to
-      `artifact/bootstrap/`; `artifact/build.py` injects them into the templates
-      (with a guard that escapes `</script` in the JS if it ever appears).
+      `artifact/bootstrap/` and **copied to `result/assets/bootstrap/`** by `build.py`;
+      templates link it with `<link>`/`<script src>` (no inline injection).
+- [x] Icons switched from hand-rolled inline SVG to **Material Symbols Outlined**:
+      local `artifact/material-symbols/` (woff2 + base css, source: Google Fonts),
+      copied to `result/assets/` by `build.py`; all CSS `... svg{...}` sizing rules
+      converted to `.material-symbols-outlined{font-size:...}`.
 - [x] 4 versions built and visually verified against a1–a4:
       - `result/v1-home.html` — a1, uses **bg1**
       - `result/v2-cabinet.html` — a2, CSS grid-pattern hero, no photo
@@ -43,8 +56,15 @@ Reference screenshots (repo root):
         by `build.py` swapping the background + title)
       - `result/v4-home-mobile.html` — a4, uses **bg2**
 - [x] `result/bg1.jpeg`, `result/bg2.jpeg` copied in so the result folder is
-      self-contained.
+      self-contained (together with `result/assets/`).
 - [x] `result/README.md` with a version overview.
+
+Icon mapping used (Material Symbols ligature names):
+brand badge `account_balance`; language chevron `expand_more`; search `search`;
+CTA/links `arrow_forward`; v1/v4 service cards `fact_check`, `inventory_2`,
+`assessment`, `verified_user`; v2 quick services `find_in_page`, `calculate`,
+`import_contacts`, `road` (a.k.a. border status); v2 auth panel `lock`, `draw` (КЕП),
+`check_circle` (Дія.Підпис), `account_balance` (BankID НБУ), `call`, `mail`.
 
 **Known tweaks / ideas if continuing:**
 
@@ -65,17 +85,22 @@ work/
 ├── AGENT.md           This file
 ├── .gitignore         Ignores artifact/renders/ (generated PNGs)
 ├── artifact/          Build/scratch area (not user-facing output)
-│   ├── tpl/           HTML templates; hold markers /*__BOOTSTRAP_CSS__*/ and
-│   │                  /*__BOOTSTRAP_JS__*/ that build.py replaces with inline code
+│   ├── tpl/           HTML templates (final form: link local assets, use the
+│   │                  Material Symbols `<i>` icons; no build-time injection left)
 │   │   ├── v1-home.html
 │   │   ├── v2-cabinet.html
 │   │   └── v4-home-mobile.html     (v3 is derived from v1 by build.py — no tpl)
-│   ├── bootstrap/     Downloaded Bootstrap 4.6.2 css/js (injection source)
-│   ├── build.py       tpl/*.html → result/*.html (+ v3 variant, + bg copy)
+│   ├── bootstrap/     Downloaded Bootstrap 4.6.2 css/js (copy source)
+│   ├── material-symbols/  Downloaded Material Symbols Outlined woff2 + base css
+│   │                  (copy source for result/assets/)
+│   ├── build.py       tpl/*.html → result/*.html (+ v3 variant) and copies
+│   │                  local assets to result/assets/ (bootstrap + material-symbols)
 │   ├── render.py      result/*.html → renders/*.png via playwright chromium
 │   │                   (viewports: 1440×1000 desktop, 390×844 mobile)
 │   └── renders/       Generated verification PNGs (git-ignored)
-└── result/            Deliverable: v1–v4 html + bg1/bg2 + README.md
+└── result/            Deliverable: v1–v4 html + bg1/bg2 + assets/ + README.md
+                        (assets/bootstrap/*, assets/material-symbols.css,
+                         assets/fonts/material-symbols-outlined.woff2)
 ```
 
 ## Rebuilding from scratch
@@ -100,5 +125,7 @@ Then open the PNGs in `artifact/renders/` and compare with `a1`–`a4`.
 - Playwright chromium is installed under the sandbox user's profile
   (`C:\Users\pi-sandbox\AppData\Local\ms-playwright`); `python -m playwright install
   chromium` if it goes missing.
-- Don't add extra `<script>`s or font/icon CDNs to `result/` — the "single file, no
-  external requests" constraint is part of the task.
+- **Don't reference CDNs from `result/`** — everything must stay local. The
+  Material Symbols font ships as a local woff2 under `result/assets/fonts/`; new
+  icon names should be checked in a browser render (some legacy names are absent
+  from the current font build).

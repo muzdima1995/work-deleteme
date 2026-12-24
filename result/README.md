@@ -1,10 +1,14 @@
 # Державна митна служба України — design versions
 
 Static HTML pages built from the reference screenshots (`a1`–`a4` in the repo root).
-Each version is a **single self-contained HTML file**: Bootstrap 4.6.2 CSS and
-`bootstrap.bundle.min.js` are injected inline, plus a small custom theme in a
-`<style>` block. No other libraries, no external requests — only the local
-`bg1.jpeg` / `bg2.jpeg` building photos.
+Each page is a small HTML file that **links local files only** (no CDN, no external
+requests): Bootstrap 4.6.2 from `assets/bootstrap/`, the Material Symbols Outlined
+icon font from `assets/fonts/`, a small custom theme in a `<style>` block, plus the
+local `bg1.jpeg` / `bg2.jpeg` building photos. Everything lives inside this folder.
+
+Layout: `v1`–`v4` HTML files, `bg1.jpeg`, `bg2.jpeg`, and `assets/`:
+`assets/bootstrap/` (bootstrap.min.css, bootstrap.bundle.min.js),
+`assets/material-symbols.css` + `assets/fonts/material-symbols-outlined.woff2`.
 
 | File | Based on | Layout | Background |
 |---|---|---|---|
@@ -16,5 +20,8 @@ Each version is a **single self-contained HTML file**: Bootstrap 4.6.2 CSS and
 Notes:
 - Interactivity is limited to Bootstrap 4 JS: language dropdowns and the mobile
   navbar collapse. Everything else is plain HTML + CSS.
-- Fonts are system only (Georgia for serif headings, Arial for body) — no web fonts.
-- Icons are inline SVGs.
+- Fonts are system only (Georgia for serif headings, Arial for body) — the only
+  web font is the local Material Symbols Outlined icon font.
+- Icons are **Material Symbols Outlined** (ligatures):
+  `<i class="material-symbols-outlined">icon_name</i>`, sized per context via
+  `font-size` in the page CSS.
