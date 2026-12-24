@@ -49,12 +49,18 @@ Reference screenshots (repo root):
       local `artifact/material-symbols/` (woff2 + base css, source: Google Fonts),
       copied to `result/assets/` by `build.py`; all CSS `... svg{...}` sizing rules
       converted to `.material-symbols-outlined{font-size:...}`.
-- [x] 4 versions built and visually verified against a1–a4:
+- [x] 4 reference versions built and visually verified against a1–a4:
       - `result/v1-home.html` — a1, uses **bg1**
       - `result/v2-cabinet.html` — a2, CSS grid-pattern hero, no photo
       - `result/v3-home-winter.html` — a3, uses **bg2** (derived from the v1 template
         by `build.py` swapping the background + title)
       - `result/v4-home-mobile.html` — a4, uses **bg2**
+- [x] `result/v5-home-responsive.html` — combined desktop + mobile page: one file,
+      Bootstrap layout — desktop gets the v1 look (inline nav, 4-up service cards,
+      stacked stats sidebar); below `lg` it switches to the v4 behaviour (hamburger
+      collapse menu, single-column cards, 2×2 stats boxes). The hero keeps the dark
+      radial text-shadow at every width (including very small screens). Rendered at
+      1440 / 768 / 390 for verification.
 - [x] `result/bg1.jpeg`, `result/bg2.jpeg` copied in so the result folder is
       self-contained (together with `result/assets/`).
 - [x] `result/README.md` with a version overview.
@@ -89,16 +95,18 @@ work/
 │   │                  Material Symbols `<i>` icons; no build-time injection left)
 │   │   ├── v1-home.html
 │   │   ├── v2-cabinet.html
-│   │   └── v4-home-mobile.html     (v3 is derived from v1 by build.py — no tpl)
+│   │   ├── v4-home-mobile.html     (v3 is derived from v1 by build.py — no tpl)
+│   │   └── v5-home-responsive.html (desktop+mobile combined, own template)
 │   ├── bootstrap/     Downloaded Bootstrap 4.6.2 css/js (copy source)
 │   ├── material-symbols/  Downloaded Material Symbols Outlined woff2 + base css
 │   │                  (copy source for result/assets/)
 │   ├── build.py       tpl/*.html → result/*.html (+ v3 variant) and copies
 │   │                  local assets to result/assets/ (bootstrap + material-symbols)
 │   ├── render.py      result/*.html → renders/*.png via playwright chromium
-│   │                   (viewports: 1440×1000 desktop, 390×844 mobile)
+│   │                   (viewports: 1440×1000 desktop, 390×844 mobile;
+│   │                   v5 is rendered at both, second one named *-mobile.png)
 │   └── renders/       Generated verification PNGs (git-ignored)
-└── result/            Deliverable: v1–v4 html + bg1/bg2 + assets/ + README.md
+└── result/            Deliverable: v1–v5 html + bg1/bg2 + assets/ + README.md
                         (assets/bootstrap/*, assets/material-symbols.css,
                          assets/fonts/material-symbols-outlined.woff2)
 ```
